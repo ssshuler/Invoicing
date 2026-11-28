@@ -9,7 +9,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="fixtures\SingleAccountBook.xml" />
+    <None Remove="fixtures\testbook.gnucash" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="MSTest" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cli\Cli.csproj" />
+    <ProjectReference Include="..\Core\Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="fixtures\SingleAccountBook.xml" />
+    <EmbeddedResource Include="fixtures\testbook.gnucash" />
   </ItemGroup>
 
   <ItemGroup>

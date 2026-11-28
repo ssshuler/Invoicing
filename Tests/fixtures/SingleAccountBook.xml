@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<gnc-v2 xmlns:gnc="http://www.gnucash.org/XML/gnc" xmlns:act="http://www.gnucash.org/XML/act" xmlns:cd="http://www.gnucash.org/XML/cd">
+   <gnc:count-data cd:type="book">1</gnc:count-data>
+   <gnc:book version="2.0.0">
+      <gnc:account version="2.0.0">
+         <act:name>Eldred 3</act:name>
+         <act:id type="guid">a1b2c3d4e5f60718293a4b5c6d7e8f90</act:id>
+         <act:type>RECEIVABLE</act:type>
+         <act:code>003ELD</act:code>
+         <act:parent type="guid">0f9e8d7c6b5a49382716f5e4d3c2b1a0</act:parent>
+      </gnc:account>
+   </gnc:book>
+</gnc-v2>

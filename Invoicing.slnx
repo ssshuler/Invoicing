@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="../../lib/Common/Common.csproj" />
+  <Project Path="../../lib/CommonTests/CommonTests.csproj" />
   <Project Path="Cli/Cli.csproj" />
   <Project Path="Core/Core.csproj" />
   <Project Path="Tests/Tests.csproj" />

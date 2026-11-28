@@ -362,4 +362,4 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Tests/fixtures/testbook.gnucash.LCK
-/Tests/fixtures/testbook.gnucash.20261128183341.log
+/Tests/fixtures/testbook.gnucash.*.log
