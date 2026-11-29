@@ -32,6 +32,8 @@ public class TestsHelperTests {
    [TestMethod]
    public void GetTextFileContents() {
       var fileName = TestsHelper.GetFixturePath(TestConstants.SingleAccountBookXmlFixtureName);
+      if(fileName == null)
+         throw new FileNotFoundException("File not found", fileName);
       string contents = TestsHelper.GetTextFileContents(fileName);
       Assert.Contains(TestConstants.AccountId, contents);
    }
