@@ -15,7 +15,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="4.0.2" />
+    <PackageReference Include="MSTest" Version="4.5.3" />
+    <PackageReference Include="Select.HtmlToPdf" Version="26.6.0" />
+    <PackageReference Include="Select.HtmlToPdf.NetCore" Version="26.6.0" />
   </ItemGroup>
 
   <ItemGroup>

@@ -6,7 +6,7 @@ namespace giraffesdoexist.tevton.Invoicing.Tests;
 using Transaction = giraffesdoexist.tevton.Invoicing.Core.Transaction;
 
 [TestClass]
-public sealed class GnuCashXmlBookReaderTests {
+public sealed class GnuCashXmlBookReaderTests: BaseTests {
    [TestMethod]
    public void Read_GzippedBookWithOneAccount_ReturnsAccountWithAllFields() {
       using GnuCashFixtureFile fixture = new(TestConstants.SingleAccountBookXml);
@@ -44,9 +44,9 @@ public sealed class GnuCashXmlBookReaderTests {
          a => a.Code == (expected.Code ?? a.Code) && a.Name == (expected.Name ?? a.Name) && a.Type == (expected.Type ?? a.Type)
       );
       if(expected.ExpectedToExist)
-         Assert.IsGreaterThan(0, actual.Count());
+         Assert.IsNotEmpty(actual);
       else
-         Assert.AreEqual(0, actual.Count());
+         Assert.IsEmpty(actual);
    }
    public sealed record TransactionCase(string? AccountCode = null, string? Description = null, DateOnly? Date = null, decimal? Amount = null, 
       string? Memo = null, bool ExpectedToExist = true);
@@ -58,7 +58,7 @@ public sealed class GnuCashXmlBookReaderTests {
       new TransactionCase("002BCOO", "Payment received", new DateOnly(2026, 5, 6), -100.00m, ""),//no memo on tenant side
       new TransactionCase("002BCOO", "Payment received", null, null, "BACS payment received", false),//memo is on the bank side only
       new TransactionCase("001JDOE", "payment received", new DateOnly(2026, 1, 1), -600.00m, "cash payment received"),
-      new TransactionCase("001JDOE", "Security deposit", new DateOnly(2026, 1, 1), 500.00m),
+      new TransactionCase("001JDOE", "Security deposit", new DateOnly(2026, 1, 1), 501.00m),
       new TransactionCase(null, "rent for the period 01/ - 30/ monthly", ExpectedToExist: false),//scheduled transaction template is not a posting
 ];
 
@@ -74,8 +74,8 @@ public sealed class GnuCashXmlBookReaderTests {
           s.Value == (expected.Amount ?? s.Value) && 
           s.Memo == (expected.Memo ?? s.Memo)));
       if(expected.ExpectedToExist)
-         Assert.IsGreaterThan(0, actual.Count());
+         Assert.IsNotEmpty(actual);
       else
-         Assert.AreEqual(0, actual.Count());
+         Assert.IsEmpty(actual);
    }
 }

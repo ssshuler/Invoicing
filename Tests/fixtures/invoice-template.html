@@ -1,13 +1,99 @@
-<html><body>
-<span id="invoice-number">{{InvoiceNumber}}</span>
-<span id="invoice-date">{{InvoiceDate}}</span>
-<div id="tenant-name">{{TenantName}}</div>
-<div id="billing-address">{{BillingAddress}}</div>
-<div id="property-address">{{PropertyAddress}}</div>
-<span id="previous-balance">{{PreviousBalance}}</span>
-<span id="payments-received">{{PaymentsReceived}}</span>
-<span id="current-charges">{{CurrentCharges}}</span>
-<span id="payment-due">{{PaymentDue}}</span>
-<div id="payment-due-message">{{PaymentDueMessage}}</div>
-<table id="line-items">{{LineItems}}</table>
-</body></html>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<title>Invoice {{InvoiceNumber}}</title>
+<style>
+  /* zero page margin removes the browser's own header/footer (date, URL) from the printout, spacing is done by .page padding */
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #ffffff; color: #222222; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.4; }
+  /* the page is a column: .main grows to fill the sheet and pushes .footer to the bottom, long invoices simply grow past one sheet */
+  .page { box-sizing: border-box; width: 210mm; min-height: 296mm; padding: 15mm; display: flex; flex-direction: column; }
+  .main { flex: 1; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { vertical-align: top; padding: 0; }
+  .two-cells td { width: 50%; }
+  .two-cells td + td { padding-left: 10mm; }
+  .header { margin-bottom: 12mm; }
+  .header h1 { margin: 0; font-size: 26pt; font-weight: bold; }
+  .company { text-align: right; }
+  .bill { margin-bottom: 8mm; }
+  .bill .label { font-weight: bold; }
+  .property { margin: 0 0 8mm 0; }
+  .items th { text-align: left; font-weight: bold; padding: 2mm 0; border-bottom: 1px solid #222222; }
+  .items td { padding: 2mm 0; border-bottom: 1px solid #dddddd; }
+  .items .date { width: 32mm; white-space: nowrap; }
+  .items .amount, .items th.amount { width: 32mm; text-align: right; white-space: nowrap; }
+  .items .total td { font-weight: bold; border-bottom: none; border-top: 1px solid #222222; }
+  .items tr { break-inside: avoid; }
+  .footer { margin-top: 10mm; padding-top: 4mm; border-top: 1px solid #222222; font-size: 9pt; break-inside: avoid; }
+  .footer h2 { margin: 0 0 3mm 0; font-size: 11pt; }
+  .footer td { width: 33.33%; padding-right: 6mm; }
+  .footer td:last-child { padding-right: 0; }
+  .footer .method { font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="main">
+    <table class="two-cells header">
+      <tr>
+        <td><h1>Invoice</h1></td>
+        <td class="company">
+          Giraffes Do Exist Ltd<br/>
+          1 Africa Street<br/>
+          Exotic Zoo<br/>
+          Z00 94RK<br/>
+          055 5555 1234<br/>
+          invoicing@giraffesdoexist.com
+        </td>
+      </tr>
+    </table>
+    <table class="two-cells bill">
+      <tr>
+        <td>
+           <span class="label">Bill to:</span><br/>
+           <span id="tenant-name">{{TenantName}}</span><br/>
+           <span id="billing-address">{{BillingAddress}}</span>
+        </td>
+        <td>
+           <span class="label">Invoice number</span><br/>
+           <span id="invoice-number">{{InvoiceNumber}}</span><br/>
+           <span class="label">Date of invoice</span><br/>
+           <span id="invoice-date">{{InvoiceDate}}</span><br/>
+           <span id="payment-due-message"><strong>{{PaymentDueMessage}}</strong></span>
+        </td>
+      </tr>
+    </table>
+    <p class="property"><span class="label"><strong>Rental property address:</strong></span><br/><span id="property-address">{{PropertyAddress}}</span></p>
+    <table class="items">
+      <thead>
+        <tr><th class="date">Date</th><th>Description</th><th class="amount">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr class="line-item"><td class="date"></td><td class="text">Previous balance</td><td class="amount" id="previous-balance">{{PreviousBalance}}</td></tr>
+        {{LineItems}}
+        <tr class="total"><td class="date"></td><td class="text">Total</td><td class="amount" id="payment-due">{{PaymentDue}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">
+    <h2>Ways to pay your bill</h2>
+    <table>
+      <tr>
+        <td>
+          <span class="method">Internet or phone banking</span><br/>
+          You can set up payment with your own bank's phone or Internet banking service.<br/>
+          Our sort code: 12-34-56<br/>
+          Our account number: 12345678<br/>
+          Please use the invoice number at the top of this bill as reference.
+        </td>
+        <td>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>
