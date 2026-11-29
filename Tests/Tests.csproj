@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <None Remove="fixtures\SingleAccountBook.xml" />
+    <None Remove="fixtures\tenants.json" />
     <None Remove="fixtures\testbook.gnucash" />
   </ItemGroup>
 
@@ -24,6 +25,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="fixtures\SingleAccountBook.xml" />
+    <EmbeddedResource Include="fixtures\tenants.json" />
     <EmbeddedResource Include="fixtures\testbook.gnucash" />
   </ItemGroup>
 
