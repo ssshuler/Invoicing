@@ -363,3 +363,4 @@ MigrationBackup/
 FodyWeavers.xsd
 /Tests/fixtures/testbook.gnucash.LCK
 /Tests/fixtures/testbook.gnucash.*.log
+*.tmp-a09824
