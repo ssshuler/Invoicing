@@ -43,5 +43,5 @@ public sealed class InvoicePeriodTests {
    [TestMethod]
    [DynamicData(nameof(EmptyPeriodCases))]
    public void Resolve_StartAfterEnd_ThrowsInvalidOperationException(EmptyPeriodCase empty) =>
-      Assert.Throws<InvalidOperationException>(() => InvoicePeriod.Resolve(empty.From, empty.To, null, empty.LastInvoicedTo));
+      Assert.Throws<InvalidOperationException>(() => InvoicePeriod.Resolve(empty.From, empty.To, empty.InvoiceDate, empty.LastInvoicedTo));
 }

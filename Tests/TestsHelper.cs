@@ -11,7 +11,7 @@ internal class TestsHelper {
       return Path.Combine(GetTestsRootDir(), TestConstants.FixturesDir);
    }
    internal static string GetInvoicesDir() {
-      return Path.Combine(GetTestsRootDir(), TestConstants.InvoicesDirectoryPath);
+      return Path.GetFullPath(Path.Combine(GetTestsRootDir(), TestConstants.InvoicesDirectoryPath));
    }
    internal static string GetSettingsFileName() => GetFixturePath(TestConstants.SettingsFileName)!;
 

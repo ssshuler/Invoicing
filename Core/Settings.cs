@@ -5,7 +5,7 @@ public sealed record Settings {
 
    private sealed record TenantEntry(string Name, string[] BillingAddress, string PropertyAddress, string Email);
    private sealed record SettingsStructure(
-      string BookPath, string TemplatePath, string OutputDirectory, string TimeZone, Dictionary<string, TenantEntry> Tenants
+      string BookPath, string TemplatePath, string OutputDirectory, string? TimeZone, Dictionary<string, TenantEntry> Tenants
    );
    private const string InvalidFileMessage = "Invalid settings file";
    private const string DefaultTimeZoneId = "Europe/London";
@@ -40,8 +40,10 @@ public sealed record Settings {
       string bookPath = Path.GetFullPath(settings.BookPath, baseDir);
       string templatePath = Path.GetFullPath(settings.TemplatePath, baseDir);
       string outputDirectory = Path.GetFullPath(settings.OutputDirectory, baseDir);
-      TimeZoneInfo.TryFindSystemTimeZoneById(settings.TimeZone, out TimeZoneInfo? info);
-      var timeZone = info ?? TimeZoneInfo.FindSystemTimeZoneById(DefaultTimeZoneId);
+      TimeZoneInfo? info = null;
+      if(!string.IsNullOrWhiteSpace(settings.TimeZone))
+         TimeZoneInfo.TryFindSystemTimeZoneById(settings.TimeZone, out info);
+      TimeZoneInfo timeZone = info ?? TimeZoneInfo.FindSystemTimeZoneById(DefaultTimeZoneId);
       var tenants = settings.Tenants.ToDictionary(e => e.Key, e => ToTenantDetails(e.Value));
       return new Settings(bookPath, templatePath, outputDirectory, timeZone, tenants);
    }
