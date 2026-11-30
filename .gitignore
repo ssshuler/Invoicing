@@ -364,3 +364,5 @@ FodyWeavers.xsd
 /Tests/fixtures/testbook.gnucash.LCK
 /Tests/fixtures/testbook.gnucash.*.log
 *.tmp-*
+/Cli/settings.json
+/Cli/invoice-template.html
