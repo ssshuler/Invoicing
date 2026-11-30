@@ -10,13 +10,11 @@
 
   <ItemGroup>
     <None Remove="fixtures\SingleAccountBook.xml" />
-    <None Remove="fixtures\tenants.json" />
     <None Remove="fixtures\testbook.gnucash" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="4.5.3" />
-    <PackageReference Include="Select.HtmlToPdf" Version="26.6.0" />
     <PackageReference Include="Select.HtmlToPdf.NetCore" Version="26.6.0" />
   </ItemGroup>
 
@@ -27,7 +25,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="fixtures\SingleAccountBook.xml" />
-    <EmbeddedResource Include="fixtures\tenants.json" />
+    <EmbeddedResource Include="fixtures\settings.json" />
     <EmbeddedResource Include="fixtures\testbook.gnucash" />
   </ItemGroup>
 

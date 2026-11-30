@@ -21,7 +21,7 @@ public sealed class GnuCashXmlBookReaderTests: BaseTests {
    }
 
    private static Book ReadTestBook() {
-      string path = TestsHelper.GetFixturePath(Path.ChangeExtension(TestConstants.TestBookName, TestConstants.GnuCashFileExtension))!;
+      string path = TestsHelper.GetFixturePath(Path.ChangeExtension(TestConstants.BookName, TestConstants.GnuCashFileExtension))!;
       return new GnuCashXmlBookReader(path).Read();
    }
 

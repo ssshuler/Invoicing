@@ -10,6 +10,11 @@ internal class TestsHelper {
    internal static string GetFixturesDir() {
       return Path.Combine(GetTestsRootDir(), TestConstants.FixturesDir);
    }
+   internal static string GetInvoicesDir() {
+      return Path.Combine(GetTestsRootDir(), TestConstants.InvoicesDirectoryPath);
+   }
+   internal static string GetSettingsFileName() => GetFixturePath(TestConstants.SettingsFileName)!;
+
    /**
     * returns full path to the fixture file or null if the file does not exist
     */

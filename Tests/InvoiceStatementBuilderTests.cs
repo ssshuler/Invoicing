@@ -203,7 +203,7 @@ public sealed class InvoiceStatementBuilderTests {
       InvoiceStatement whole = builder.Build(expected.TenantCode, expected.From, expected.To);
       InvoiceStatement first = builder.Build(expected.TenantCode, expected.From, expected.SplitDate);
       InvoiceStatement second = builder.Build(expected.TenantCode, expected.SplitDate.AddDays(1), expected.To);
-      Assert.AreSequenceEqual(whole.LineItems.ToList(), first.LineItems.Concat(second.LineItems).ToList(), Microsoft.VisualStudio.TestTools.UnitTesting.SequenceOrder.InAnyOrder);
+      Assert.AreSequenceEqual(whole.LineItems.ToList(), [.. first.LineItems, .. second.LineItems], Microsoft.VisualStudio.TestTools.UnitTesting.SequenceOrder.InAnyOrder);
       Assert.AreEqual(first.PreviousBalance - first.PaymentsReceived + first.CurrentCharges, second.PreviousBalance);
    }
 }

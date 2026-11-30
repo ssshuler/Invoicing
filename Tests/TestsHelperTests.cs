@@ -21,9 +21,9 @@ public class TestsHelperTests {
 
    [TestMethod]
    public void GetFixtureFileName() {
-      var filename = TestsHelper.GetFixturePath(Path.ChangeExtension(TestConstants.TestBookName, TestConstants.GnuCashFileExtension));
+      var filename = TestsHelper.GetFixturePath(Path.ChangeExtension(TestConstants.BookName, TestConstants.GnuCashFileExtension));
       Assert.IsNotNull(filename);
-      Assert.Contains(TestConstants.TestBookName, filename);
+      Assert.Contains(TestConstants.BookName, filename);
       Assert.IsTrue(File.Exists(filename));
       filename = TestsHelper.GetFixturePath("non-existing fixture name");
       Assert.IsNull(filename);

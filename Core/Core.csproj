@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Select.HtmlToPdf" Version="26.6.0" />
     <PackageReference Include="Select.HtmlToPdf.NetCore" Version="26.6.0" />
   </ItemGroup>
 
