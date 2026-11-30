@@ -4,18 +4,8 @@ using System.Text;
 
 namespace giraffesdoexist.tevton.Invoicing.Core;
 
-public class InvoicePeriod {
-   public DateOnly From { get; }
-   public DateOnly To { get; }
-   public DateOnly InvoiceDate { get; }
-   public InvoicePeriod(DateOnly? from, DateOnly? to, DateOnly? invoiceDate) {
-      InvoiceDate = invoiceDate ?? DateOnly.FromDateTime(DateTime.Now);
-      From = from ?? DateOnly.MinValue;
-      To = to ?? InvoiceDate;
-      
-   }
-
-   public static InvoicePeriod? Resolve(DateOnly? from, DateOnly? to, DateOnly? invoiceDate, DateOnly? lastInvoicedTo) {
+public sealed record InvoicePeriod(DateOnly From, DateOnly To, DateOnly InvoiceDate) {
+   public static InvoicePeriod Resolve(DateOnly? from = null, DateOnly? to = null, DateOnly? invoiceDate = null, DateOnly? lastInvoicedTo = null) {
       throw new NotImplementedException();
    }
 }

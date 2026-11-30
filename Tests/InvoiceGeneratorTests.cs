@@ -16,8 +16,8 @@ public sealed class InvoiceGeneratorTests: BaseTests {
       generator = new InvoiceGenerator(settings);
    }
 
-   private GeneratedInvoice Generate(string accountCode, DateOnly? to) => 
-      generator.Generate(accountCode, new InvoicePeriod(null, to, TestConstants.Today));
+   private GeneratedInvoice Generate(string accountCode, DateOnly? to) =>
+      generator.Generate(accountCode, to: to, invoiceDate: TestConstants.Today);
 
    private static List<string> Texts(GeneratedInvoice invoice) => [.. invoice.Statement.LineItems.Select(i => i.Text)];
 
@@ -31,6 +31,10 @@ public sealed class InvoiceGeneratorTests: BaseTests {
       Assert.IsTrue(File.ReadAllBytes(invoice.PdfPath).AsSpan().StartsWith("%PDF-"u8));
       Assert.AreEqual(0m, invoice.Statement.PreviousBalance);
       Assert.Contains("Rent for the period 05/05/2026 - 04/06/2026", Texts(invoice));
+      Assert.HasCount(3, invoice.Statement.LineItems);
+      Assert.AreEqual(100.00m, invoice.Statement.PaymentsReceived);
+      Assert.AreEqual(300.00m, invoice.Statement.CurrentCharges);
+      Assert.AreEqual(200.00m, invoice.Statement.PaymentDue);
    }
 
    [TestMethod]

@@ -4,7 +4,7 @@ public static class TestConstants {
    public const string FixturesDir = "fixtures";
    public const string GnuCashFileExtension = ".gnucash";
    public const string BookName = "testbook";
-   public const string BookFileName = BookName + "." + GnuCashFileExtension;
+   public const string BookFileName = BookName + GnuCashFileExtension;
    public const string SettingsFileName = "settings.json";
    public const string InvoiceTemplateFileName = "invoice-template.html";
    public const string InvoicesDirectoryPath = "logs/invoices";

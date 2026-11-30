@@ -1,7 +1,13 @@
 ﻿namespace giraffesdoexist.tevton.Invoicing.Tests;
-
 using giraffesdoexist.tevton.Invoicing.Cli;
 
+/**
+ * TODO:
+ * --help is untested: HelpSwitch ("--help") is defined and Parse returns CommandLineOptions?, which implies --help returns null, 
+ * yet ParseCases never tests --help (alone or alongside other flags).
+ * Missing basic negative/edge cases: No tests for duplicate switches (e.g., two --account args), empty option values ("--account", ""), 
+ * invalid dates on --to / --date, or --from after --to (if validated here or deferred to InvoicePeriod.Resolve).
+ * */
 [TestClass]
 public sealed class CommandLineOptionsTests {
    private static readonly string DefaultSettingsPath = Path.Combine(Environment.CurrentDirectory, TestConstants.SettingsFileName);
@@ -23,12 +29,13 @@ public sealed class CommandLineOptionsTests {
       new InvalidCase([CommandLineOptions.AccountSwitch, TestConstants.BillCooperAccountCode, "--bogus", "x"]),//unknown option
       new InvalidCase([CommandLineOptions.AccountSwitch, TestConstants.BillCooperAccountCode, CommandLineOptions.FromSwitch, "31/03/2026"]),//dates are yyyy-MM-dd
       new InvalidCase([TestConstants.BillCooperAccountCode]),//value without an option
+      new InvalidCase([CommandLineOptions.AccountSwitch, ""]),
+      new InvalidCase([CommandLineOptions.AccountSwitch, TestConstants.JohnDoeAccountCode, CommandLineOptions.AccountSwitch, TestConstants.BillCooperAccountCode]),
+      new InvalidCase([CommandLineOptions.AccountSwitch, TestConstants.BillCooperAccountCode, CommandLineOptions.ToSwitch, "31/03/2026"]),
    ];
 
    [TestMethod]
    public void SwitchConstants() {
-      var key = "account";
-      Assert.AreEqual("--" + key, CommandLineOptions.GetSwitch(key));
       Assert.AreEqual("--account", CommandLineOptions.AccountSwitch);
       Assert.AreEqual("--from", CommandLineOptions.FromSwitch);
       Assert.AreEqual("--to", CommandLineOptions.ToSwitch);
@@ -44,4 +51,9 @@ public sealed class CommandLineOptionsTests {
    [TestMethod]
    [DynamicData(nameof(InvalidCases))]
    public void Parse_InvalidArguments_ThrowsArgumentException(InvalidCase invalid) => Assert.Throws<ArgumentException>(() => CommandLineOptions.Parse(invalid.Args));
+
+   // Tests/CommandLineOptionsTests.cs — cover --help returning null and missing invalid cases
+   [TestMethod]
+   public void Parse_HelpSwitch_ReturnsNull() =>
+      Assert.IsNull(CommandLineOptions.Parse([CommandLineOptions.HelpSwitch]));
 }

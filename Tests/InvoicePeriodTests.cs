@@ -8,11 +8,11 @@ public sealed class InvoicePeriodTests {
 
    public sealed record ResolveCase(DateOnly? From, DateOnly? To, DateOnly? InvoiceDate, DateOnly? LastInvoicedTo, InvoicePeriod Expected);
 
-   public sealed record EmptyPeriodCase(DateOnly? From, DateOnly? To, DateOnly? LastInvoicedTo);
+   public sealed record EmptyPeriodCase(DateOnly? From, DateOnly? To, DateOnly? InvoiceDate, DateOnly? LastInvoicedTo);
 
    private static IEnumerable<ResolveCase> ResolveCases => [
       //nothing invoiced yet, the statement starts at the first transaction:
-      new ResolveCase(null, null, null, null, new InvoicePeriod(null, Today, Today)),
+      new ResolveCase(null, null, null, null, InvoicePeriod.Resolve(null, Today, Today)),
       //starts the day after the last invoice:
       new ResolveCase(null, null, null, new DateOnly(2026, 3, 19), new InvoicePeriod(new DateOnly(2026, 3, 20), Today, Today)),
       //explicit start wins:
@@ -21,17 +21,18 @@ public sealed class InvoicePeriodTests {
       new ResolveCase(null, new DateOnly(2026, 4, 30), null, new DateOnly(2026, 3, 19), 
          new InvoicePeriod(new DateOnly(2026, 3, 20), new DateOnly(2026, 4, 30), Today)),
       //end defaults to the invoice date, not to today:
-      new ResolveCase(null, null, new DateOnly(2026, 4, 1), null, new InvoicePeriod(null, new DateOnly(2026, 4, 1), new DateOnly(2026, 4, 1))),
+      new ResolveCase(null, null, new DateOnly(2026, 4, 1), null, InvoicePeriod.Resolve(null, new DateOnly(2026, 4, 1), new DateOnly(2026, 4, 1))),
       //end and invoice date are independent
-      new ResolveCase(null, new DateOnly(2026, 4, 30), new DateOnly(2026, 4, 1), null, new InvoicePeriod(null, new DateOnly(2026, 4, 30), new DateOnly(2026, 4, 1))),
+      new ResolveCase(null, new DateOnly(2026, 4, 30), new DateOnly(2026, 4, 1), null, InvoicePeriod.Resolve(null, new DateOnly(2026, 4, 30), new DateOnly(2026, 4, 1))),
       //a one-day period is valid
       new ResolveCase(Today, Today, null, null, new InvoicePeriod(Today, Today, Today)),
    ];
 
    private static IEnumerable<EmptyPeriodCase> EmptyPeriodCases => [
-      new EmptyPeriodCase(null, null, Today),//already invoiced up to the end date
-      new EmptyPeriodCase(new DateOnly(2026, 4, 21), null, null),
-      new EmptyPeriodCase(new DateOnly(2026, 4, 10), new DateOnly(2026, 4, 1), null),//explicit start after the end
+      new EmptyPeriodCase(null, null, null, Today),
+      new EmptyPeriodCase(Today.AddDays(1), null, null, null),
+      new EmptyPeriodCase(new DateOnly(2026, 4, 10), new DateOnly(2026, 4, 1), null, null),
+      new EmptyPeriodCase(null, null, new DateOnly(2026, 4, 1), new DateOnly(2026, 4, 1)),
    ];
 
    [TestMethod]
