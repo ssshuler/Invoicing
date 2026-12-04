@@ -34,7 +34,8 @@ public class BaseTests {
     */
    protected static string GetTestDirectory() {
       StackTrace stackTrace = new ();
-      string callerName = stackTrace.GetFrame(1)?.GetMethod()?.Name ?? "";
+      var method = stackTrace.GetFrame(1)?.GetMethod();
+      string callerName = method?.Name ?? "";
       var testDirectory = Path.Combine(GetRunDirectory(), callerName);
       Directory.CreateDirectory(testDirectory);
       return testDirectory;

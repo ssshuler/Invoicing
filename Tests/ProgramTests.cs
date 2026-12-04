@@ -4,29 +4,32 @@ using giraffesdoexist.tevton.Invoicing.Cli;
 namespace giraffesdoexist.tevton.Invoicing.Tests;
 
 [TestClass]
-public sealed class ProgramTests {
+public sealed class ProgramTests: BaseTests {
    private string tempDirectory = null!;
    private string outputDirectory = null!;
    private string settingsPath = null!;
+   private static readonly Lock lockobj = new();
 
    [TestInitialize]
    public void Setup() {
-      tempDirectory = Path.Combine(Path.GetTempPath(), "tevton-cli-tests", Guid.NewGuid().ToString());
+      tempDirectory = GetRunDirectory();
       outputDirectory = Path.Combine(tempDirectory, "invoices");
-      Directory.CreateDirectory(tempDirectory);
       settingsPath = Path.Combine(tempDirectory, TestConstants.SettingsFileName);
-      string fixturesSettings = File.ReadAllText(TestsHelper.GetSettingsFileName());
-      Dictionary<string, object?> updated = JsonSerializer.Deserialize<Dictionary<string, object?>>(fixturesSettings)!;
-      updated["bookPath"] = Path.Combine(TestsHelper.GetFixturesDir(), TestConstants.BookFileName);
-      updated["templatePath"] = Path.Combine(TestsHelper.GetFixturesDir(), TestConstants.InvoiceTemplateFileName);
-      updated["outputDirectory"] = outputDirectory;
-      File.WriteAllText(settingsPath, JsonSerializer.Serialize(updated));
+      lock(lockobj)
+         if(!File.Exists(settingsPath)) {
+            string fixturesSettings = File.ReadAllText(TestsHelper.GetSettingsFileName());
+            Dictionary<string, object?> updated = JsonSerializer.Deserialize<Dictionary<string, object?>>(fixturesSettings)!;
+            updated["bookPath"] = Path.Combine(TestsHelper.GetFixturesDir(), TestConstants.BookFileName);
+            updated["templatePath"] = Path.Combine(TestsHelper.GetFixturesDir(), TestConstants.InvoiceTemplateFileName);
+            updated["outputDirectory"] = outputDirectory;
+            File.WriteAllText(settingsPath, JsonSerializer.Serialize(updated));
+         }
    }
 
    [TestCleanup]
    public void Cleanup() {
-      if(Directory.Exists(tempDirectory))
-         Directory.Delete(tempDirectory, recursive: true);
+      //if(Directory.Exists(tempDirectory))
+      //   Directory.Delete(tempDirectory, recursive: true);
    }
 
    private static (int ExitCode, string Stdout, string Stderr) Invoke(params string[] args) {

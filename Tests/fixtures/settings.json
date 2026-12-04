@@ -2,8 +2,15 @@
    "bookPath": "testbook.gnucash",
    "templatePath": "invoice-template.html",
    "outputDirectory": "../logs/invoices",
-   "tenants":
-   {
+   "emailTemplate": {
+        "subject": "Your invoice {invoice_number}",
+        "body": ["Dear {contact_name??name},",
+                 "Please find attached your invoice {invoice_number}.",
+                 "Regards",
+                 "Tevton"
+                ]
+   },
+   "tenants": {
       "001JDOE":
       {
          "name": "John Doe",
@@ -19,6 +26,7 @@
       "002BCOO":
       {
          "name": "Bill Cooper",
+         "contact_name": "Sylvie Cooper",
          "billingAddress":
          [
             "2 Sample Street",
