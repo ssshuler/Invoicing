@@ -1,6 +1,14 @@
 ﻿BeforeAll {
-    $settingsPath = (Resolve-Path (Join-Path $PSScriptRoot '..\fixtures\settings.json')).Path
-    $modulePath = Join-Path $PSScriptRoot '..\..\Cli\Scripts\TenantSettings.psm1'
+    $repositoryRoot = $PSScriptRoot
+    while (-not (Test-Path (Join-Path $repositoryRoot 'Invoicing.slnx'))) {
+        $parent = Split-Path $repositoryRoot -Parent
+        if ($parent -eq $repositoryRoot) {
+            throw 'Could not locate repository root.'
+        }
+        $repositoryRoot = $parent
+    }
+    $settingsPath = Join-Path $repositoryRoot 'Tests\fixtures\settings.json'
+    $modulePath = Join-Path $repositoryRoot 'Cli\Scripts\TenantSettings.psm1'
     if (Test-Path $modulePath) {
         Import-Module $modulePath -Force
     }
