@@ -12,6 +12,7 @@
             "Tevton"
          ]
       },
+      "from": "rentals@tevton.com",
       "host": "smtp.giraffesdoexist.com",
       "port": 587,
       "user": "smtpuser",
