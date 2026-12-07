@@ -1,4 +1,13 @@
-﻿function Get-TenantProperties {
+﻿function Get-Settings {
+    param (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$SettingsPath
+    )
+    Get-Content -LiteralPath $SettingsPath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+}
+
+function Get-TenantProperties {
     param (
         [Parameter(Mandatory = $true)]
         [ValidateNotNullOrEmpty()]
@@ -7,7 +16,7 @@
         [ValidateNotNullOrEmpty()]
         [string]$TenantCode
     )
-    $settings = Get-Content -LiteralPath $SettingsPath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    $settings = Get-Settings -SettingsPath $SettingsPath
     if ($null -eq $settings.tenants) {
         throw "Settings file '$SettingsPath' does not contain a tenants section."
     }
@@ -98,4 +107,54 @@ function Format-Template {
     return [System.Text.RegularExpressions.Regex]::Replace($Template, $pattern, $evaluator)
 }
 
-Export-ModuleMember -Function Get-TenantEmail, Get-TenantProperty, Format-Template
+function Get-EmailSettings {
+    param (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$SettingsPath
+    )
+    $settings = (Get-Settings -SettingsPath $SettingsPath).email
+    if ($null -eq $settings) {
+        throw "Settings file '$SettingsPath' does not contain an email section."
+    }
+    $port = if ($null -ne $settings.port ) { $settings.port } else { 587 }
+    if ($port -lt 1 -or $port -gt 65535) {
+        throw "email.port value '$port' is outside the valid range (1-65535)."
+    }
+    $useSsl = if ($null -ne $settings.usessl ) { $settings.usessl } else { $true }
+    if(!$settings.host){
+        throw "email.host value is empty"
+    }
+    if (!$settings.user) {
+        throw "email.user value is empty"
+    }
+    if (!$settings.password) {
+        throw "email.password value is empty"
+    }
+    try {
+        $address = [System.Net.Mail.MailAddress]::new($settings.from)
+        if ($address.Address -ne $settings.from) {
+            throw "Invalid email address."
+        }
+    } catch {
+        throw "email.from value '$($settings.from)' is not a valid email address."
+    }
+    if (!$settings.subject) {
+        throw "email.subject value is empty"
+    }
+    if (!$settings.body) {
+        throw "email.body value is empty"
+    }
+    [PSCustomObject]@{
+        Host = $settings.host
+        Port = $port
+        User = $settings.user
+        From = $settings.from
+        Password = $settings.password
+        Subject = $settings.subject
+        Body = $settings.body
+        UseSsl = $useSsl
+    }
+}
+
+Export-ModuleMember -Function Get-TenantEmail, Get-TenantProperty, Format-Template, Get-EmailSettings

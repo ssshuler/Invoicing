@@ -2,16 +2,14 @@
    "bookPath": "testbook.gnucash",
    "templatePath": "invoice-template.html",
    "outputDirectory": "../logs/invoices",
-   "email":{
-      "emailTemplate": {
-         "subject": "Your garage rental invoice",
-         "body": [
-            "Dear {contact_name?name},",
-            "Please find your latest invoice attached.",
-            "Regards",
-            "Tevton"
-         ]
-      },
+   "email": {
+      "subject": "Your garage rental invoice",
+      "body": [
+         "Dear {contact_name?name},",
+         "Please find your latest invoice attached.",
+         "Regards",
+         "Tevton"
+      ],
       "from": "rentals@tevton.com",
       "host": "smtp.giraffesdoexist.com",
       "port": 587,

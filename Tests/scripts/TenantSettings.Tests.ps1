@@ -1,42 +1,33 @@
-﻿BeforeAll {
-    $repositoryRoot = $PSScriptRoot
-    while (-not (Test-Path (Join-Path $repositoryRoot 'Invoicing.slnx'))) {
-        $parent = Split-Path $repositoryRoot -Parent
-        if ($parent -eq $repositoryRoot) {
-            throw 'Could not locate repository root.'
-        }
-        $repositoryRoot = $parent
-    }
-    $settingsPath = Join-Path $repositoryRoot 'Tests\fixtures\settings.json'
-    $modulePath = Join-Path $repositoryRoot 'Cli\Scripts\Settings.psm1'
-    if (Test-Path $modulePath) {
-        Import-Module $modulePath -Force
-    }
+﻿Import-Module (Join-Path $PSScriptRoot 'common.psm1') -Force
+
+BeforeAll {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification = "used later in other blocks")]
+    $testContext = Initialize-TestEnvironment -ModulePath 'Cli\Scripts\Settings.psm1'
 }
 
 Describe 'Get-TenantEmail' {
     It 'Returns John Doe email for account 001JDOE' {
-        Get-TenantEmail -SettingsPath $settingsPath -TenantCode '001JDOE' | Should -Be 'john.doe@giraffesdoexist.com'
+        Get-TenantEmail -SettingsPath $testContext.SettingsPath -TenantCode '001JDOE' | Should -Be 'john.doe@giraffesdoexist.com'
     }
 
     It 'Returns Bill Cooper email for account 002BCOO' {
-        Get-TenantEmail -SettingsPath $settingsPath -TenantCode '002BCOO' | Should -Be 'bill.cooper@giraffesdoexist.com'
+        Get-TenantEmail -SettingsPath $testContext.SettingsPath -TenantCode '002BCOO' | Should -Be 'bill.cooper@giraffesdoexist.com'
     }
 
     It 'Throws a descriptive error for an unknown tenant account code' {
-        { Get-TenantEmail -SettingsPath $settingsPath -TenantCode 'UNKNOWN' } | Should -Throw -ExpectedMessage '*Unknown tenant account code*'
+        { Get-TenantEmail -SettingsPath $testContext.SettingsPath -TenantCode 'UNKNOWN' } | Should -Throw -ExpectedMessage '*Unknown tenant account code*'
     }
 }
 
 Describe 'Get-TenantProperty' {
     It 'Returns existing property for account 001JDOE' {
         $propertyName = "name"
-        Get-TenantProperty -SettingsPath $settingsPath -TenantCode '001JDOE' -PropertyName $propertyName | Should -Be 'John Doe'
+        Get-TenantProperty -SettingsPath $testContext.SettingsPath -TenantCode '001JDOE' -PropertyName $propertyName | Should -Be 'John Doe'
     }
 
     It 'Returns null for non-existing property for account 001JDOE' {
         $propertyName = "non-existing-property"
-        Get-TenantProperty -SettingsPath $settingsPath -TenantCode '001JDOE' -PropertyName $propertyName | Should -Be ''
+        Get-TenantProperty -SettingsPath $testContext.SettingsPath -TenantCode '001JDOE' -PropertyName $propertyName | Should -Be ''
     }
 }
 

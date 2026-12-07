@@ -1,16 +1,7 @@
+Import-Module (Join-Path $PSScriptRoot 'common.psm1')
+
 BeforeAll {
-    $repositoryRoot = $PSScriptRoot
-    while (-not (Test-Path (Join-Path $repositoryRoot 'Invoicing.slnx'))) {
-        $parent = Split-Path $repositoryRoot -Parent
-        if ($parent -eq $repositoryRoot) {
-            throw 'Could not locate repository root.'
-        }
-        $repositoryRoot = $parent
-    }
-    $emailModulePath = Join-Path $repositoryRoot 'Cli\Scripts\Email.psm1'
-    if (Test-Path $emailModulePath) {
-        Import-Module $emailModulePath -Force
-    }
+    Initialize-TestEnvironment -ModulePath 'Cli\Scripts\Email.psm1'
 }
 
 Describe 'Send-TenantEmail' {
