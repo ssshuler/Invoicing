@@ -3,9 +3,9 @@
    "templatePath": "invoice-template.html",
    "outputDirectory": "../logs/invoices",
    "email": {
-      "subject": "Your garage rental invoice",
+      "subject": "Your garage rental invoice for {propertyAddress}",
       "body": [
-         "Dear {contact_name?name},",
+         "Dear {contactName?name},",
          "Please find your latest invoice attached.",
          "Regards",
          "Tevton"
@@ -32,7 +32,7 @@
       "002BCOO":
       {
          "name": "Bill Cooper",
-         "contact_name": "Sylvie Cooper",
+         "contactName": "Sylvie Cooper",
          "billingAddress":
          [
             "2 Sample Street",
