@@ -19,7 +19,6 @@ Describe 'New-TenantEmail' {
     }
     It 'Prepares an email for John Doe' {
         $result.To | Should -Be 'john.doe@giraffesdoexist.com'
-        $result.Subject | Should -Be 'Your garage rental invoice for Garage 1 adjacent to 10 Downing Street SW1A 2AA'
         $result.AttachmentPath | Should -Be $attachmentPath
     }
     It 'Prepares an email for Bill Cooper using contactName' {
@@ -35,9 +34,6 @@ Describe 'New-TenantEmail' {
         $result.Body | Should -Be $expected
     }
     It 'Formats template tokens in the subject' {
-        $settings.email.subject = 'Your garage rental invoice for {propertyAddress}'
-        $path = New-TestSettingsFile -Settings $settings
-        $result = New-TenantEmail -SettingsPath $path -TenantCode '001JDOE' -AttachmentPath $attachmentPath
         $result.Subject | Should -Be 'Your garage rental invoice for Garage 1 adjacent to 10 Downing Street SW1A 2AA'
     }
     It 'Throws when tenant email address is missing' {
