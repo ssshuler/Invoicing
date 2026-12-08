@@ -3,7 +3,7 @@
    "templatePath": "invoice-template.html",
    "outputDirectory": "../logs/invoices",
    "email": {
-      "subject": "Your garage rental invoice",
+      "subject": "Your garage rental invoice for {propertyAddress}",
       "body": [
          "Dear {contact_name?name},",
          "Please find your latest invoice attached.",
@@ -17,8 +17,7 @@
       "password": "smtppassword"
    },
    "tenants": {
-      "001JDOE":
-      {
+      "001JDOE": {
          "name": "John Doe",
          "billingAddress":
          [
@@ -29,8 +28,7 @@
          "propertyAddress": "Garage 1 adjacent to 10 Downing Street SW1A 2AA",
          "email": "john.doe@giraffesdoexist.com"
       },
-      "002BCOO":
-      {
+      "002BCOO": {
          "name": "Bill Cooper",
          "contact_name": "Sylvie Cooper",
          "billingAddress":
