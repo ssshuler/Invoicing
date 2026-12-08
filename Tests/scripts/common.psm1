@@ -30,5 +30,20 @@ function Initialize-TestEnvironment {
     }
 }
 
-Export-ModuleMember -Function Get-ProjectRoot
-Export-ModuleMember -Function Initialize-TestEnvironment
+function Get-UncPath {
+    param (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$filePath
+    )
+    if ($IsWindows -eq $false) {
+        Set-ItResult -Skipped -Because 'UNC paths require Windows.'
+        return
+    }
+    $drive = [System.IO.Path]::GetPathRoot($filePath)
+    $driveLetter = $drive.Substring(0, 1)
+    $relativePath = $filePath.Substring($drive.Length)
+    "\\localhost\$($driveLetter)`$\$relativePath"
+}
+
+Export-ModuleMember -Function Get-ProjectRoot, Initialize-TestEnvironment, Get-UncPath

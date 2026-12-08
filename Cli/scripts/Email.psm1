@@ -26,7 +26,7 @@ function New-TenantEmail {
         To = Get-TenantEmail -SettingsPath $SettingsPath -TenantCode $TenantCode
         Subject = Format-Template -Template $emailSettings.Subject -Values $tenantValues
         Body = $body
-        AttachmentPath = (Resolve-Path -LiteralPath $AttachmentPath).Path
+        AttachmentPath = (Resolve-Path -LiteralPath $AttachmentPath).ProviderPath
     }
 }
 

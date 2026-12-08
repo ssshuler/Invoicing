@@ -36,6 +36,23 @@ Describe 'New-TenantEmail' {
     It 'Formats template tokens in the subject' {
         $result.Subject | Should -Be 'Your garage rental invoice for Garage 1 adjacent to 10 Downing Street SW1A 2AA'
     }
+    It 'Does not break attachment path' {
+        $attachmentPath | Should -Exist
+        $path = New-TestSettingsFile -Settings $settings
+        $email = New-TenantEmail -SettingsPath $path -TenantCode '001JDOE' -AttachmentPath $attachmentPath
+        $email.AttachmentPath | Should -Exist
+        $uncPath = Get-UncPath -filePath $attachmentPath
+        $email = New-TenantEmail -SettingsPath $path -TenantCode '001JDOE' -AttachmentPath $uncPath
+        $email.AttachmentPath | Should -Exist
+        $email.AttachmentPath | Should -Be $uncPath
+        $attachment = [System.Net.Mail.Attachment]::new($email.AttachmentPath)
+        try {
+            $attachment.Name | Should -Be 'invoice.pdf'
+        }
+        finally {
+            $attachment.Dispose()
+        }
+    }
     It 'Throws when tenant email address is missing' {
         $settings.tenants.'001JDOE'.email = ''
         $path = New-TestSettingsFile -Settings $settings

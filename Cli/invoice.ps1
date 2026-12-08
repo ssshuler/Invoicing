@@ -3,6 +3,11 @@ param(
     [string]$Account = '004MUS',
     [string]$SettingsPath = (Join-Path $PSScriptRoot 'settings.json')
 )
+$logDirectory = Join-Path $PSScriptRoot 'logs'
+New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
+$logPath = Join-Path $logDirectory "invoice-$Account-$(Get-Date -Format 'yyyy-MM').log"
+Start-Transcript -Path $logPath -Append
+try{
 $ErrorActionPreference = 'Stop'
 $exePath = Join-Path $PSScriptRoot 'createinvoice.exe'
 $emailScript = Join-Path $PSScriptRoot 'scripts\Send-InvoiceEmail.ps1'
@@ -33,4 +38,6 @@ try {
 catch {
     Write-Error $_
     exit 1
+}}finally{
+    Stop-Transcript
 }
