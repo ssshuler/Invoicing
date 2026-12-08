@@ -157,4 +157,4 @@ function Get-EmailSettings {
     }
 }
 
-Export-ModuleMember -Function Get-TenantEmail, Get-TenantProperty, Format-Template, Get-EmailSettings
+Export-ModuleMember -Function Get-TenantEmail, Get-TenantProperty, Get-TenantProperties, Format-Template, Get-EmailSettings

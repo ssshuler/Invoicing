@@ -38,17 +38,17 @@ Describe 'Format-Template' {
         Format-Template -Template $template -Values $values | Should -Be 'Dear Name Surname'
     }
     It 'Uses fallback when the preferred property is missing' {
-        $template = 'Dear {contact_name?name}'
+        $template = 'Dear {contactName?name}'
         $values = ConvertFrom-Json '{"name": "Name Surname"}'
         Format-Template -Template $template -Values $values | Should -Be 'Dear Name Surname'
     }
     It 'Uses preferred property when both properties exist' {
-        $template = 'Dear {contact_name?name}'
-        $values = ConvertFrom-Json '{"name": "Name Surname", "contact_name": "Contact Name"}'
+        $template = 'Dear {contactName?name}'
+        $values = ConvertFrom-Json '{"name": "Name Surname", "contactName": "Contact Name"}'
         Format-Template -Template $template -Values $values | Should -Be 'Dear Contact Name'
     }
     It 'Uses chained fallback when preferred properties do not exist' {
-        $template = 'Dear {contact_name?name?default}'
+        $template = 'Dear {contactName?name?default}'
         $values = ConvertFrom-Json '{"default": "Default"}'
         Format-Template -Template $template -Values $values | Should -Be 'Dear Default'
     }
@@ -88,9 +88,9 @@ Describe 'Format-Template' {
         { Format-Template -Template $template -Values $values } | Should -Throw -ExpectedMessage '*Undefined token value for {name}*'
     }
     It 'Throws error when neither property exists' {
-        $template = 'Dear {contact_name?name}'
+        $template = 'Dear {contactName?name}'
         $values = ConvertFrom-Json '{}'
-        { Format-Template -Template $template -Values $values } | Should -Throw -ExpectedMessage '*Undefined token value for {contact_name?name}*'
+        { Format-Template -Template $template -Values $values } | Should -Throw -ExpectedMessage '*Undefined token value for {contactName?name}*'
     }
     It 'Does not throw for empty property value' {
         $template = 'Dear {name}'
@@ -108,8 +108,8 @@ Describe 'Format-Template' {
         Format-Template -Template $template -Values $values | Should -Be 'Dear John, your account is 001JDOE'
     }
     It 'Calculates template value for mixed property tokens' {
-        $template = "Dear {contact_name?name} or {name}"
-        $valuesJson = '{"name": "Name Surname", "contact_name": "Contact Name"}'
+        $template = "Dear {contactName?name} or {name}"
+        $valuesJson = '{"name": "Name Surname", "contactName": "Contact Name"}'
         $values = ConvertFrom-Json $valuesJson
         Format-Template -Template $template -Values $values | Should -Be 'Dear Contact Name or Name Surname'
     }
