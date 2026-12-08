@@ -41,6 +41,16 @@ Describe 'Send-TenantEmail' {
             $Email.AttachmentPath -eq $attachmentPath
         }
     }
+    It 'Passes UNC attachment paths to SMTP unchanged' {
+        $uncAttachmentPath = '\\server\share\invoice.pdf'
+        $email.AttachmentPath = $uncAttachmentPath
+        Mock -CommandName Test-Path -ModuleName Email -MockWith { $true }
+        Mock -CommandName Send-SmtpMessage -ModuleName Email -MockWith {}
+        Send-TenantEmail -Email $email -EmailSettings $emailSettings
+        Should -Invoke -CommandName Send-SmtpMessage -ModuleName Email -Times 1 -Exactly -ParameterFilter {
+            $Email.AttachmentPath -eq $uncAttachmentPath
+        }
+    }
     It 'Does not send when the attachment no longer exists' {
         Remove-Item -LiteralPath $attachmentPath
         Mock -CommandName Send-SmtpMessage -ModuleName Email -MockWith {}
