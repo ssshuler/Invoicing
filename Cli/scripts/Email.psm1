@@ -20,12 +20,7 @@ function New-TenantEmail {
         throw "Email attachment '$AttachmentPath' must be a PDF file."
     }
     $emailSettings = Get-EmailSettings -SettingsPath $SettingsPath
-    $tenantName = Get-TenantProperty -SettingsPath $SettingsPath -TenantCode $TenantCode -PropertyName 'name'
-    $contactName = Get-TenantProperty -SettingsPath $SettingsPath -TenantCode $TenantCode -PropertyName 'contact_name'
-    $tenantValues = @{ name = $tenantName }
-    if (-not [string]::IsNullOrWhiteSpace($contactName)) {
-        $tenantValues.contact_name = $contactName
-    }
+    $tenantValues = Get-TenantProperties -SettingsPath $SettingsPath -TenantCode $TenantCode
     $body = @($emailSettings.Body | ForEach-Object { Format-Template -Template $_ -Values $tenantValues }) -join [Environment]::NewLine
     [PSCustomObject]@{
         To = Get-TenantEmail -SettingsPath $SettingsPath -TenantCode $TenantCode
