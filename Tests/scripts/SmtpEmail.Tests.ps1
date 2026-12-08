@@ -8,12 +8,14 @@ Describe 'Send-TenantEmail' {
     BeforeEach {
         $attachmentPath = Join-Path $TestDrive 'invoice.pdf'
         Set-Content -LiteralPath $attachmentPath -Value 'PDF test content'
+        [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification = "used later in other blocks")]
         $email = [PSCustomObject]@{
             To = 'john.doe@giraffesdoexist.com'
             Subject = 'Your garage rental invoice'
             Body = 'Dear John Doe,'
             AttachmentPath = $attachmentPath
         }
+        [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification = "used later in other blocks")]
         $emailSettings = [PSCustomObject]@{
             From = 'rentals@tevton.com'
             Host = 'smtp.giraffesdoexist.com'

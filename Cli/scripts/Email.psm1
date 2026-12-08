@@ -30,24 +30,6 @@ function New-TenantEmail {
     }
 }
 
-function Send-TenantEmail {
-    [CmdletBinding()]
-    param(
-        [Parameter(Mandatory = $true)]
-        [ValidateNotNull()]
-        [PSCustomObject]$Email,
-        [Parameter(Mandatory = $true)]
-        [ValidateNotNull()]
-        [PSCustomObject]$EmailSettings
-    )
-    if (-not (Test-Path -LiteralPath $Email.AttachmentPath -PathType Leaf)) {
-        throw "Email attachment '$($Email.AttachmentPath)' does not exist."
-    }
-    $securePassword = ConvertTo-SecureString $EmailSettings.Password -AsPlainText -Force
-    $credential = [System.Management.Automation.PSCredential]::new($EmailSettings.User, $securePassword)
-    Send-SmtpMessage -From $EmailSettings.From -SmtpHost $EmailSettings.Host -SmtpPort $EmailSettings.Port -Credential $credential -UseSsl $EmailSettings.UseSsl -Email $Email
-}
-
 function Send-SmtpMessage {
     param(
         [string]$From,
@@ -71,6 +53,24 @@ function Send-SmtpMessage {
         $message.Dispose()
         $client.Dispose()
     }
+}
+
+function Send-TenantEmail {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNull()]
+        [PSCustomObject]$Email,
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNull()]
+        [PSCustomObject]$EmailSettings
+    )
+    if (-not (Test-Path -LiteralPath $Email.AttachmentPath -PathType Leaf)) {
+        throw "Email attachment '$($Email.AttachmentPath)' does not exist."
+    }
+    $securePassword = ConvertTo-SecureString $EmailSettings.Password -AsPlainText -Force
+    $credential = [System.Management.Automation.PSCredential]::new($EmailSettings.User, $securePassword)
+    Send-SmtpMessage -From $EmailSettings.From -SmtpHost $EmailSettings.Host -SmtpPort $EmailSettings.Port -Credential $credential -UseSsl $EmailSettings.UseSsl -Email $Email
 }
 
 Export-ModuleMember -Function New-TenantEmail, Send-TenantEmail

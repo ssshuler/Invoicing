@@ -24,7 +24,7 @@ Describe 'Get-EmailSettings' {
         $result.User | Should -Be 'smtpuser'
         $result.Password | Should -Be 'smtppassword'
         $result.From | Should -Be 'rentals@tevton.com'
-        $result.Subject | Should -Be 'Your garage rental invoice'
+        $result.Subject | Should -Be 'Your garage rental invoice for {propertyAddress}'
         $result.Body | Should -HaveCount 4
     }
     It 'Uses port 587 when SMTP port is omitted' {
