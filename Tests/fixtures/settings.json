@@ -19,8 +19,7 @@
    "tenants": {
       "001JDOE": {
          "name": "John Doe",
-         "billingAddress":
-         [
+         "billingAddress": [
             "1 Example Road",
             "London",
             "E1 1AA"
@@ -31,8 +30,7 @@
       "002BCOO": {
          "name": "Bill Cooper",
          "contactName": "Sylvie Cooper",
-         "billingAddress":
-         [
+         "billingAddress": [
             "2 Sample Street",
             "Barking",
             "IG11 1AA"

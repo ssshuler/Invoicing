@@ -1,4 +1,4 @@
-Import-Module (Join-Path $PSScriptRoot 'Settings.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'Settings.psm1')
 
 function New-TenantEmail {
     [CmdletBinding()]

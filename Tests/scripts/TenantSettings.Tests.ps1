@@ -34,83 +34,87 @@ Describe 'Get-TenantProperty' {
 Describe 'Format-Template' {
     It 'Replaces a property token' {
         $template = 'Dear {name}'
-        $values = ConvertFrom-Json '{"name": "Name Surname"}'
+        $values = @{name = "Name Surname"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear Name Surname'
     }
     It 'Uses fallback when the preferred property is missing' {
         $template = 'Dear {contactName?name}'
-        $values = ConvertFrom-Json '{"name": "Name Surname"}'
+        $values = @{name = "Name Surname"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear Name Surname'
     }
     It 'Uses preferred property when both properties exist' {
         $template = 'Dear {contactName?name}'
-        $values = ConvertFrom-Json '{"name": "Name Surname", "contactName": "Contact Name"}'
+        $values = @{name = "Name Surname"; contactName = "Contact Name"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear Contact Name'
     }
     It 'Uses chained fallback when preferred properties do not exist' {
         $template = 'Dear {contactName?name?default}'
-        $values = ConvertFrom-Json '{"default": "Default"}'
+        $values = @{default = "Default"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear Default'
     }
     It 'Uses literal fallback value when preferred property does not exist' {
         $template = 'Dear {name?"customer"}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         Format-Template -Template $template -Values $values | Should -Be 'Dear customer'
     }
     It 'Uses literal value' {
         $template = 'Dear {"customer"}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         Format-Template -Template $template -Values $values | Should -Be 'Dear customer'
     }
     It 'Accepts question mark in literal value' {
         $template = 'Dear {"customer?"}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         Format-Template -Template $template -Values $values | Should -Be 'Dear customer?'
     }
     It 'Accepts escaped double quote in literal value' {
         $template = 'Dear {"\"customer\" Ltd"}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         Format-Template -Template $template -Values $values | Should -Be 'Dear "customer" Ltd'
     }
     It 'Accepts escaped quotation marks and question marks in literal value' {
         $template = 'Dear {"customer''s \"friend\"?"}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         Format-Template -Template $template -Values $values | Should -Be 'Dear customer''s "friend"?'
     }
     It 'Uses literal fallback value when preferred property does not exist, but property with literal fallback name is defined' {
         $template = 'Dear {name?"customer"}'
-        $values = ConvertFrom-Json '{"customer": "Valued Customer"}'
+        $values = @{customer = "Valued Customer"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear customer'
     }
     It 'Throws error when property does not exist' {
         $template = 'Dear {name}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         { Format-Template -Template $template -Values $values } | Should -Throw -ExpectedMessage '*Undefined token value for {name}*'
     }
     It 'Throws error when neither property exists' {
         $template = 'Dear {contactName?name}'
-        $values = ConvertFrom-Json '{}'
+        $values = {}
         { Format-Template -Template $template -Values $values } | Should -Throw -ExpectedMessage '*Undefined token value for {contactName?name}*'
     }
     It 'Does not throw for empty property value' {
         $template = 'Dear {name}'
-        $values = ConvertFrom-Json '{"name": ""}'
+        $values = @{name = ""}
         Format-Template -Template $template -Values $values | Should -Be 'Dear '
     }
     It 'Handles special characters in replacement values' {
         $template = 'Dear {name}'
-        $values = ConvertFrom-Json '{"name": "$100 (test)"}'
+        $values = @{name = '$100 (test)'}
         Format-Template -Template $template -Values $values | Should -Be 'Dear $100 (test)'
     }
     It 'Replaces multiple tokens' {
         $template = 'Dear {name}, your account is {account}'
-        $values = ConvertFrom-Json '{"name": "John", "account": "001JDOE"}'
+        $values = @{name = "John"; account = "001JDOE"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear John, your account is 001JDOE'
     }
     It 'Calculates template value for mixed property tokens' {
         $template = "Dear {contactName?name} or {name}"
-        $valuesJson = '{"name": "Name Surname", "contactName": "Contact Name"}'
-        $values = ConvertFrom-Json $valuesJson
+        $values = @{name = "Name Surname"; contactName = "Contact Name"}
         Format-Template -Template $template -Values $values | Should -Be 'Dear Contact Name or Name Surname'
+    }
+    It 'Accepts empty string for template parameter' {
+        $template = ""
+        $values = {}
+        Format-Template -Template $template -Values $values | Should -Be ''
     }
 }

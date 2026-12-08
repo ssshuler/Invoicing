@@ -65,7 +65,7 @@ function Format-Template {
     [CmdletBinding()]
     param (
         [Parameter(Mandatory = $true)]
-        [ValidateNotNullOrEmpty()]
+        [AllowEmptyString()]
         [string]$Template,
         [Parameter(Mandatory = $true)]
         [ValidateNotNull()]
